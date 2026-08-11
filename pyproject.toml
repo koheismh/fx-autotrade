@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fx-autotrade"
+version = "0.3.0"
+description = "Deterministic FX backtesting and immutable market-data research harness"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+fx-autotrade = "fx_autotrade.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
