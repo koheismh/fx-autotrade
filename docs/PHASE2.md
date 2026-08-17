@@ -158,3 +158,8 @@ Python側は次を相互照合する。
 5. 同じ期間を再取得し、差があれば履歴改訂として別dataset IDで保持する。
 
 このゲートが終わるまで、Phase 2を実ブローカーデータについて完了とは判定しない。
+
+### Python/MQL5シグナル照合の事前ゲート
+
+`mt5/CoreSignalProbe.mq5`は、発注機能を持たない読み取り専用EAである。完成バーだけを使う移動平均基準シグナルをMT5上で記録し、Pythonの
+`MovingAverageCrossStrategy`と信号列を比較する。これはMetaEditorでのコンパイルと短時間実行を必要とするため、クラウドPCで実施する。出力時刻はサーバー時刻であり、OANDAのUTC/DST条件を確認するまでUTCへ変換しない。

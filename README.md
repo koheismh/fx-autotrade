@@ -45,7 +45,7 @@ OANDA MT4は2026-11-27に提供終了予定のため新規実装対象から外�
 - 改変検出用のCLI `data verify`
 - 品質ゲートを自動処理できる終了コード0／1／2
 
-仕様と残る外部ゲートは [Phase 2市場データ基盤](docs/PHASE2.md)、MT5操作は [MT5データ搬出手順](docs/MT5_DATA_EXPORT.md)、楽天MT4 collectorの導入・運用は [楽天MT4ライブBid/Ask収集手順](docs/MT4_DATA_COLLECTION.md) を参照してください。
+仕様と残る外部ゲートは [Phase 2市場データ基盤](docs/PHASE2.md)、MT5操作は [MT5データ搬出手順](docs/MT5_DATA_EXPORT.md)、楽天MT4 collectorの導入・運用は [楽天MT4ライブBid/Ask収集手順](docs/MT4_DATA_COLLECTION.md) を参照してください。Python基準シグナルとMT5上の完成バーシグナルを照合する読み取り専用probeは [MT5 Signal Probe](docs/MT5_SIGNAL_PROBE.md) に記載しています。
 
 ## Phase 3でローカル実装済み
 
@@ -100,7 +100,7 @@ python -m venv .venv
 
 ## 次の完成単位
 
-外部ゲートとしてOANDA MT5を導入し、実サーバーの短期データでexporterのコンパイル、品質検査、再取得時のデータ版再現性を確認します。その後、dataset ID、分割計画、全試行family、seed、採否条件をtrial registryへ事前登録してPhase 4の戦略比較へ進みます。認証情報の入力、外部口座接続、発注、資金移動は自動実行しません。
+外部ゲートとしてOANDA MT5を導入し、実サーバーの短期データでexporterと読み取り専用signal probeをコンパイル・実行します。続いて品質検査、Pythonとのシグナル照合、再取得時のデータ版再現性を確認します。その後、dataset ID、分割計画、全試行family、seed、採否条件をtrial registryへ事前登録してPhase 4の戦略比較へ進みます。認証情報の入力、外部口座接続、発注、資金移動は自動実行しません。
 
 合成fixtureと基準戦略の損益は、売買の配線確認だけを目的としています。統計的優位性や将来収益を示しません。
 
